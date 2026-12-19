@@ -1,0 +1,10 @@
+# 临时产物
+tmp/
+.DS_Store
+
+# 打包产物
+*.zip
+
+# Python 缓存
+__pycache__/
+*.pyc
