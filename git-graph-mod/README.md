@@ -100,3 +100,7 @@ claude --plugin-dir /path/to/git-graph-mod
 
 - 动态加载：`limit` 初始 60，`load()` 用 `-n limit+1` 判断 `hasMore`；`loadMore()` 每次 +60 并重载（顺序稳定，已显示行不变）
 - `ui.render` 读取 `e.props.scroll`（offset/bodyRows），滚动接近底部自动触发 `loadMore`；列表底部有「加载更多 ↓」按钮和「已全部加载（N 条）」提示
+
+## License
+
+GPL-2.0-only（GNU General Public License v2.0），见仓库根目录 `LICENSE`。

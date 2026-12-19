@@ -1,5 +1,6 @@
 {
   "name": "git-graph-mod",
   "version": "0.3.0",
-  "description": "在 Claude Code 会话里显示 Git Graph 面板：分支 lane 树线（含合并/汇合曲线）、提交列（Description/Date/Author/Commit）、行内展开完整详情、自动刷新、分页动态加载"
+  "description": "在 Claude Code 会话里显示 Git Graph 面板：分支 lane 树线（含合并/汇合曲线）、提交列（Description/Date/Author/Commit）、行内展开完整详情、自动刷新、分页动态加载",
+  "license": "GPL-2.0-only"
 }
