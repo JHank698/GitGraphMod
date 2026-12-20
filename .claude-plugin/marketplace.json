@@ -10,7 +10,7 @@
       "name": "git-graph-mod",
       "source": "./git-graph-mod",
       "description": "在 Claude Code 会话里显示 Git Graph 面板：分支 lane 树线、提交列、行内展开详情、自动刷新、动态分页加载",
-      "version": "0.3.0"
+      "version": "0.3.1"
     }
   ]
 }

@@ -154,6 +154,20 @@ const load = async ($: EngineInterface) => {
 }
 
 // 动态加载更多：每次多取 PAGE_STEP 条（同一 git log 顺序，已显示的行不变）
+// 确保 Git Graph 面板已打开：session.start 首次打开可能因为「unasked 打开」的宽度门槛
+// 而在桌面端不显示；在用户发消息（prompt.submit，属于 asked）时再补一次
+const ensureOpen = async ($: EngineInterface) => {
+  try {
+    const panes = await $.ui.panes()
+    // 已打开且已放置就不动；若 session.start 时打开但未放置（unasked 受宽度门槛限制），这里重新 open 一次
+    // （prompt.submit 属于“用户发起的 asked”上下文，任意宽度都会放置）
+    if (panes.some(p => p.id === PANE_ID && p.isPlaced)) return
+    await $.ui.open({ id: PANE_ID, title: 'Git Graph', placement: 'widget' })
+  } catch {
+    // 忽略
+  }
+}
+
 const loadMore = async ($: EngineInterface) => {
   if (loadingMore || !hasMore) return
   loadingMore = true
@@ -305,9 +319,9 @@ const renderView = (
 
   const detailLines = (c: Commit): DetailLine[] => [
     { text: c.subject, bold: true },
-    { text: 'commit: ' + c.hash, color: '#93c5fd' },
+    { text: 'commit: ' + c.hash, color: 'suggestion' },
     { text: 'author: ' + c.author + ' · ' + c.when, dim: true },
-    { text: 'refs: ' + (c.refs !== '' ? c.refs : '（无 refs）'), color: '#86efac' },
+    { text: 'refs: ' + (c.refs !== '' ? c.refs : '（无 refs）'), color: 'success' },
     { text: 'parents: ' + (c.parents.join(' ') || '（根提交）'), dim: true },
   ]
 
@@ -340,9 +354,8 @@ const renderView = (
           width={cardW}
           flexShrink={0}
           flexDirection="column"
-          backgroundColor="#111827"
           borderStyle="single"
-          borderColor="#3b4252"
+          borderColor="subtle"
           paddingX={1}
         >
           {dlines.map((ln, i) => (
@@ -401,8 +414,8 @@ const renderView = (
                   flexDirection="row"
                   columnGap={1}
                   alignItems="center"
-                  backgroundColor={expanded ? '#1e293b' : undefined}
-                  hover={{ backgroundColor: '#1f2937' }}
+                  backgroundColor={expanded ? 'subtle' : undefined}
+                  hover={{ backgroundColor: 'subtle' }}
                 >
                   {graph(r, maxLane)}
                   <Box width={descW} flexShrink={0} overflow="hidden">
@@ -422,14 +435,14 @@ const renderView = (
                   ) : null}
                   <Box flexDirection="row" alignItems="center" flexShrink={0}>
                     <Box width={HASH_W} flexShrink={0}>
-                      <Text color="#77808f" mono>{c.hash.slice(0, 7)}</Text>
+                      <Text dimColor mono>{c.hash.slice(0, 7)}</Text>
                     </Box>
                     <Button
                       key={`pick-${c.hash}`}
                       plain
                       onPress={() => onPick(c.hash)}
                     >
-                      <Text color="#9ca3af" bold>{expanded ? '▼' : '▶'}</Text>
+                      <Text color="subtle" bold>{expanded ? '▼' : '▶'}</Text>
                     </Button>
                   </Box>
                 </Box>
@@ -457,7 +470,7 @@ export const register: Register = on => {
   on('session.start', async ($, e, next) => {
     const result = await next(e)
     await $.command.register({
-      name: 'git-graph-smoke',
+      name: 'git-graph',
       description: '打开 / 聚焦 Git Graph 面板',
     })
     try {
@@ -473,6 +486,7 @@ export const register: Register = on => {
   on('prompt.submit', async ($, e, next) => {
     const result = await next(e)
     void load($)
+    void ensureOpen($)
     return result
   }).catch(($, e, next) => (next.called ? next(e) : { drop: 'no' }))
 
@@ -482,7 +496,7 @@ export const register: Register = on => {
     return result
   })
 
-  on('command.run', { command: 'git-graph-smoke' }, async $ => {
+  on('command.run', { command: 'git-graph' }, async $ => {
     const opened = await $.ui.open({
       id: PANE_ID,
       title: 'Git Graph',
@@ -492,9 +506,9 @@ export const register: Register = on => {
     })
     await load($)
     if (!opened.isPlaced) {
-      return { text: `git-graph-smoke：面板已注册但尚未显示（${opened.reason}）` }
+      return { text: `git-graph：面板已注册但尚未显示（${opened.reason}）` }
     }
-    return { text: `git-graph-smoke：面板已打开（${status}）` }
+    return { text: `git-graph：面板已打开（${status}）` }
   })
 
   on('ui.render', { component: 'Pane', requestId: PANE_ID }, async ($, e) => {

@@ -15,7 +15,7 @@ Claude Code Mod：在 Claude Code 会话里放一个 Git Graph 风格的分支�
   - kqueue 文件事件监听 `.git`（HEAD / refs / logs / packed-refs 等），分支切换、checkout、commit 后自动刷新（250ms 去抖），非轮询
   - 事件触发：`turn.complete`、`prompt.submit`
   - 工具栏「刷新」按钮（hotkey `r`）
-- 打开方式：会话启动时自动 `$.ui.open({ id: 'git-graph', title: 'Git Graph', placement: 'widget' })`；或输入 `/git-graph-smoke`
+- 打开方式：会话启动时自动 `$.ui.open({ id: 'git-graph', title: 'Git Graph', placement: 'widget' })`；或输入 `/git-graph`
 
 ## 文件
 
@@ -45,7 +45,7 @@ claude plugin list        # 应显示 git-graph-mod@skills-dir · loaded
 
 ```bash
 claude --plugin-dir /path/to/git-graph-mod
-# 进入会话后输入：/git-graph-smoke
+# 进入会话后输入：/git-graph
 ```
 
 ## 使用
@@ -74,7 +74,7 @@ claude --plugin-dir /path/to/git-graph-mod
 
 | 版本 | 内容 |
 |---|---|
-| v1-v2 | 最小 mod：`/git-graph-smoke` 开 Pane，文本列表显示 git log（CLI 验证） |
+| v1-v2 | 最小 mod：斜杠命令开 Pane，文本列表显示 git log（CLI 验证） |
 | v3 | 装入 skills-dir；原生元素替换整张 Svg；悬停详情卡、点选、刷新按钮 |
 | v4 | 每行小 Svg 画 lane/合并曲线；列 Graph/Description/Date/Author/Commit |
 | v5-v6 | 固定宽 Box 列解决对齐；完整不截断详情；详情移到底部 |
