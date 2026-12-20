@@ -37,7 +37,7 @@ claude --plugin-dir /path/to/GitGraphMod/git-graph-mod
 
 ## 使用
 
-- 会话启动时自动打开 Git Graph 面板（`placement: 'widget'` 请求）；也可在会话里输入 `/git-graph-smoke` 打开 / 聚焦
+- 会话启动时自动打开 Git Graph 面板（`placement: 'widget'` 请求）；也可在会话里输入 `/git-graph` 打开 / 聚焦
 - 点击每行末尾的 `▶` 展开该提交详情（`▼` 收起）
 - 在其它终端切分支、`git commit`、`git checkout` 后约 0.3 秒内自动刷新；回复 Claude 的每轮结束也会刷新
 - 列表超过面板高度时聚焦面板滚动（方向键 / 滚轮）；滚到底部附近自动加载更多

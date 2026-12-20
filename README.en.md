@@ -37,7 +37,7 @@ claude --plugin-dir /path/to/GitGraphMod/git-graph-mod
 
 ## Usage
 
-- The Git Graph pane opens automatically when a session starts (a `placement: 'widget'` request); you can also type `/git-graph-smoke` in a session to open/focus it
+- The Git Graph pane opens automatically when a session starts (a `placement: 'widget'` request); you can also type `/git-graph` in a session to open/focus it
 - Click `▶` at the end of a row to expand that commit's details (`▼` to collapse)
 - Switching branches, committing, or checking out in another terminal refreshes the panel within ~0.3 s; it also refreshes when a turn with Claude completes
 - When the list is taller than the pane, focus the pane and scroll (arrow keys / wheel); scrolling near the bottom loads more
